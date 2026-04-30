@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { shaderMetadata } from "@/components/shader-metadata";
 import { STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
@@ -9,9 +11,16 @@ const stix = STIX_Two_Text({
 });
 
 export const metadata: Metadata = {
-  title: "Shader Development Studio",
-  description:
-    "Empowering Your Business with Next-Generation Interactive 3D and AI Solutions. Based in Sweden and Working with Brands and Agencies Worldwide.",
+  title: shaderMetadata.title,
+  description: shaderMetadata.description,
+  metadataBase: new URL(shaderMetadata.url),
+  openGraph: {
+    title: shaderMetadata.title,
+    description: shaderMetadata.description,
+    url: shaderMetadata.url,
+    siteName: shaderMetadata.title,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -24,7 +33,10 @@ export default function RootLayout({
       lang="en"
       className={`${stix.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <JsonLd />
+        {children}
+      </body>
     </html>
   );
 }
