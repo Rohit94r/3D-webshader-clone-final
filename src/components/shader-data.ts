@@ -1,4 +1,5 @@
 import type { ContactGroup, NavItem, WorkItem } from "@/types/shader";
+import { shaderLinks } from "@/components/shader-links";
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home" },
@@ -34,8 +35,8 @@ export const aboutParagraphs = [
 ];
 
 export const contactGroups: ContactGroup[] = [
-  { title: "General Enquiries", lines: ["hello@shader.se", "Book a call"], href: "mailto:hello@shader.se" },
+  { title: "General Enquiries", lines: ["hello@shader.se", "Book a call"], href: shaderLinks.generalEmail },
   { title: "Visit us", lines: ["Laxholmstorget 3", "602 21 Norrkoping", "Sweden"] },
   { title: "Social", lines: ["LinkedIn", "Instagram", "X (Twitter)"] },
-  { title: "New business", lines: ["ceo@shader.se"], href: "mailto:ceo@shader.se" },
+  { title: "New business", lines: ["ceo@shader.se"], href: shaderLinks.newBusinessEmail },
 ];
