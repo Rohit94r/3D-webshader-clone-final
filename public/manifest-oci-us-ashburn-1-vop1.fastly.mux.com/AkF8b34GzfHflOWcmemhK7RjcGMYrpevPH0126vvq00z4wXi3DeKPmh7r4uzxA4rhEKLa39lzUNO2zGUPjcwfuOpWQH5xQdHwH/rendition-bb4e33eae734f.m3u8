@@ -1,0 +1,12 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:5
+#EXT-X-MAP:URI="https://chunk-oci-us-ashburn-1-vop1.fastly.mux.com/v1/chunk/8ZUoTri29300YsorX7ARdpR3WNekDJ6rdXdrnxyXoQ1DxMPm35K701CqcNra4YK7kI02RiYdVY01VVyRhLdtFgSszZ00WLI1DqLv1/18446744073709551615.m4s?skid=default&signature=NjlmYjJkNDBfNTdjMjdjMzk2YzQwOTkyMDNlNzM0MjkwMDA5NDA4NmEwMzU1MDQzYjY4ZjY1ODk2NTUxNDg5NTE2MWE1ODIyNQ==&zone=0"
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXTINF:5,
+https://chunk-oci-us-ashburn-1-vop1.fastly.mux.com/v1/chunk/jT5UxqknrzFUi18V8VY5D00ffAS2ECzqJsDT6iVB173XoLTIXhp54sxfcBIcNYAF01X0100kNssti3Z5aslUhunnRz5du4kFPUkK/0.m4s?skid=default&signature=NjlmYjJkNDBfMjJhYTU5N2I3MjljOTNmMzk0YWEyMzI2OGMwMjg5YjNjNWU3MjZiMGI1NzU3YWI4OGEzZDU5ZWExZmYxYTcwZQ==&zone=0
+#EXTINF:5,
+https://chunk-oci-us-ashburn-1-vop1.fastly.mux.com/v1/chunk/mouAFNcWQllUnE75VY1m4mdvO441PoUlzxOHwpI00pOZC0219T4ChX1ZLSQoyah3sYH18pZzMLB9irojn00WztXarPXHdqUfFVE/1.m4s?skid=default&signature=NjlmYjJkNDBfZWVkZjdiOTZlOTE2OWNjMzI1ZTEyN2JmNWIxMzQ3MGU5MjIyNjRhOTRiMjlhOWRjZGZkODI5MGNlNDA4MzEyOQ==&zone=0
+#EXTINF:2.96667,
+https://chunk-oci-us-ashburn-1-vop1.fastly.mux.com/v1/chunk/AkF8b34GzfHflOWcmemhK7RjcGMYrpevPH0126vvq00z4wXi3DeKPmh7r4uzxA4rhEKLa39lzUNO2zGUPjcwfuOpWQH5xQdHwH/2.m4s?skid=default&signature=NjlmYjJkNDBfZmUxM2QwYTQ2ODk1OTk1ZjlkN2Y4OWZlYzVkMDg1MTk2ZDkxZGU2MzhkY2QxYTAwMDE3YTlkZDg2N2FiZGM4MA==&zone=0
+#EXT-X-ENDLIST
