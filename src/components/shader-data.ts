@@ -4,7 +4,7 @@ import { shaderLinks } from "@/components/shader-links";
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "Selected Work", href: "#selected-work" },
-  { label: "About Us", href: "#about" },
+  { label: "About Us", href: "#about-us" },
   { label: "Contact", href: "#contact" },
 ];
 

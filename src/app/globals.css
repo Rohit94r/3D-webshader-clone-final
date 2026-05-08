@@ -44,6 +44,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 0;
     background: #030303;
   }
 
@@ -67,26 +68,26 @@
 .shader-shell {
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
   padding: clamp(18px, 3.4vw, 54px);
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(37, 31, 196, 0.18), rgba(0, 0, 0, 0.08) 46%, #020202 78%),
+    radial-gradient(ellipse at 70% 36%, rgba(252, 249, 243, 0.08), transparent 24%),
+    radial-gradient(ellipse at 44% 54%, rgba(56, 51, 72, 0.26), transparent 52%),
     #020202;
 }
 
 .crt-frame {
   position: fixed;
-  inset: clamp(8px, 2.2vw, 34px);
+  inset: 0;
   z-index: 0;
-  border-radius: clamp(34px, 7vw, 88px);
+  border-radius: 0 0 12px 12px;
   background:
-    radial-gradient(ellipse at center, rgba(43, 36, 203, 0.96) 0%, rgba(28, 22, 175, 0.98) 55%, rgba(13, 9, 82, 0.95) 100%);
-  border: 2px solid rgba(14, 10, 88, 0.95);
+    radial-gradient(ellipse at 74% 58%, rgba(252, 249, 243, 0.12), transparent 28%),
+    radial-gradient(ellipse at 50% 50%, rgba(42, 35, 46, 0.34), rgba(0, 0, 0, 0.88) 66%, #020202 100%);
+  border: 1px solid rgba(252, 249, 243, 0.12);
   box-shadow:
-    inset 0 0 90px rgba(0, 0, 0, 0.62),
-    inset 0 0 18px rgba(252, 249, 243, 0.18),
-    0 0 52px rgba(6, 5, 18, 0.95);
-  transform: perspective(900px) rotateX(1deg);
+    inset 0 0 120px rgba(0, 0, 0, 0.86),
+    inset 0 0 18px rgba(252, 249, 243, 0.08);
 }
 
 .scanlines,
@@ -129,6 +130,9 @@
 }
 
 .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 70;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -139,6 +143,8 @@
   font-size: 16px;
   letter-spacing: 0;
   text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(2, 2, 2, 0.9), rgba(2, 2, 2, 0.58) 72%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 .brand-link,
@@ -151,6 +157,7 @@
 .brand-link {
   gap: 10px;
   font-weight: 700;
+  font-style: italic;
 }
 
 .brand-mark {
@@ -164,9 +171,18 @@
 
 .nav-cta,
 .terminal-button {
-  border: 2px solid var(--shader-cream);
-  padding: 9px 15px;
-  background: rgba(252, 249, 243, 0.08);
+  text-decoration: underline;
+  text-decoration-color: var(--shader-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.nav-cta::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  background: url("/www.shader.se/textures/icons/old_phone.svg") center / contain no-repeat;
 }
 
 .boot-screen {
@@ -234,20 +250,31 @@
 }
 
 .hero-copy {
-  max-width: 1180px;
+  min-height: calc(100svh - 98px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 56px);
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 72px 0 42px;
-  text-align: center;
+  padding: clamp(42px, 7vw, 112px) clamp(20px, 4vw, 54px) clamp(28px, 4vw, 62px) clamp(48px, 7vw, 112px);
+  text-align: left;
+  overflow: hidden;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-copy p {
-  margin: 0 auto 18px;
-  max-width: 980px;
-  font-size: clamp(38px, 7vw, 108px);
-  font-style: italic;
+  margin: 0 0 24px;
+  max-width: 850px;
+  font-size: clamp(54px, 6.9vw, 108px);
   font-weight: 700;
-  line-height: 0.95;
-  text-transform: uppercase;
+  line-height: 0.96;
+  text-transform: none;
+  filter: drop-shadow(0 0 10px rgba(252, 249, 243, 0.68));
 }
 
 .hero-copy span,
@@ -258,16 +285,162 @@
   text-transform: uppercase;
 }
 
+.hero-copy .scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: clamp(18px, 1.8vw, 25px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-copy .hand-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.hand-trail img {
+  width: clamp(26px, 2.4vw, 38px);
+  height: auto;
+  filter: drop-shadow(2px 0 var(--shader-red)) drop-shadow(-2px 0 var(--shader-cyan));
+  animation: hand-point 0.92s steps(2) infinite;
+}
+
+.hand-trail img:nth-child(2) {
+  animation-delay: 0.14s;
+  opacity: 0.78;
+}
+
+.hand-trail img:nth-child(3) {
+  animation-delay: 0.28s;
+  opacity: 0.54;
+}
+
+.hero-scene {
+  position: relative;
+  min-height: clamp(380px, 51vw, 760px);
+  pointer-events: none;
+}
+
+.hero-computer {
+  position: absolute;
+  right: clamp(-68px, -4vw, -20px);
+  bottom: clamp(0px, 4vw, 42px);
+  width: min(800px, 56vw);
+  max-width: none;
+  border-radius: 18px;
+  clip-path: inset(0 0 10% 0 round 18px);
+  mix-blend-mode: screen;
+  filter:
+    saturate(1.1)
+    contrast(1.14)
+    drop-shadow(10px 0 rgba(234, 59, 52, 0.34))
+    drop-shadow(-10px 0 rgba(61, 229, 255, 0.28))
+    drop-shadow(0 30px 44px rgba(0, 0, 0, 0.72));
+  transform: perspective(900px) rotateY(-7deg) rotateZ(-1deg);
+  animation: computer-float 6s ease-in-out infinite;
+}
+
+.hero-smoke {
+  position: absolute;
+  width: clamp(340px, 44vw, 760px);
+  max-width: none;
+  opacity: 0.42;
+  filter: blur(8px);
+  mix-blend-mode: screen;
+}
+
+.hero-smoke-a {
+  right: 2%;
+  top: 4%;
+  animation: smoke-drift-a 12s ease-in-out infinite alternate;
+}
+
+.hero-smoke-b {
+  right: 20%;
+  bottom: 2%;
+  opacity: 0.28;
+  transform: rotate(180deg);
+  animation: smoke-drift-b 15s ease-in-out infinite alternate;
+}
+
 .panel {
+  scroll-margin-top: 92px;
   max-width: 1180px;
   margin: 54px auto;
   padding: clamp(24px, 4.5vw, 56px);
   border: 3px solid rgba(252, 249, 243, 0.84);
-  background: rgba(7, 5, 65, 0.46);
+  background:
+    linear-gradient(rgba(252, 249, 243, 0.04), rgba(252, 249, 243, 0.02)),
+    rgba(4, 4, 5, 0.72);
   box-shadow:
     3px 0 var(--shader-red),
     -3px 0 var(--shader-cyan),
     inset 0 0 42px rgba(0, 0, 0, 0.22);
+}
+
+.anchor-alias {
+  position: absolute;
+  top: -92px;
+}
+
+.section-header,
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.36fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+}
+
+.handshake-player {
+  position: relative;
+  width: min(320px, 26vw);
+  aspect-ratio: 410 / 230;
+  justify-self: end;
+  overflow: hidden;
+  border: 2px solid rgba(252, 249, 243, 0.64);
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow:
+    2px 0 var(--shader-red),
+    -2px 0 var(--shader-cyan),
+    inset 0 0 24px rgba(252, 249, 243, 0.14);
+}
+
+.handshake-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.12) 50%, rgba(0,0,0,0.18) 50%);
+  background-size: 100% 4px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.handshake-sheet {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 500% 800%;
+  image-rendering: auto;
+  opacity: 0;
+}
+
+.sheet-0 {
+  background-image: url("/www.shader.se/videos/prebaked/handshake_avif_mobile/handshake_sheet_000.avif");
+  animation: handshake-40 3.506s steps(1) infinite;
+}
+
+.sheet-1 {
+  background-image: url("/www.shader.se/videos/prebaked/handshake_avif_mobile/handshake_sheet_001.avif");
+  animation: handshake-40-middle 3.506s steps(1) infinite;
+}
+
+.sheet-2 {
+  background-image: url("/www.shader.se/videos/prebaked/handshake_avif_mobile/handshake_sheet_002.avif");
+  animation: handshake-26 3.506s steps(1) infinite;
 }
 
 .panel h2 {
@@ -328,6 +501,16 @@
   line-height: 1.42;
 }
 
+.about-figure {
+  width: min(255px, 22vw);
+  justify-self: end;
+  align-self: end;
+  filter:
+    drop-shadow(3px 0 var(--shader-red))
+    drop-shadow(-3px 0 var(--shader-cyan))
+    drop-shadow(0 18px 26px rgba(0, 0, 0, 0.48));
+}
+
 .about-copy p {
   break-inside: avoid;
   margin: 0 0 20px;
@@ -372,6 +555,148 @@
   73%, 100% { opacity: 0.72; }
 }
 
+@keyframes hand-point {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes computer-float {
+  0%, 100% { transform: perspective(900px) rotateY(-7deg) rotateZ(-1deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(-5deg) rotateZ(-0.4deg) translate3d(0, -14px, 0); }
+}
+
+@keyframes smoke-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-64px, 30px, 0) scale(1.2); }
+}
+
+@keyframes smoke-drift-b {
+  0% { transform: translate3d(0, 0, 0) rotate(180deg) scale(0.92); }
+  100% { transform: translate3d(70px, -18px, 0) rotate(180deg) scale(1.12); }
+}
+
+@keyframes handshake-40 {
+  0%, 37.6% { opacity: 1; }
+  37.7%, 100% { opacity: 0; }
+  0% { background-position: 0% 0%; }
+  0.943% { background-position: 25% 0%; }
+  1.887% { background-position: 50% 0%; }
+  2.83% { background-position: 75% 0%; }
+  3.774% { background-position: 100% 0%; }
+  4.717% { background-position: 0% 14.2857%; }
+  5.66% { background-position: 25% 14.2857%; }
+  6.604% { background-position: 50% 14.2857%; }
+  7.547% { background-position: 75% 14.2857%; }
+  8.491% { background-position: 100% 14.2857%; }
+  9.434% { background-position: 0% 28.5714%; }
+  10.377% { background-position: 25% 28.5714%; }
+  11.321% { background-position: 50% 28.5714%; }
+  12.264% { background-position: 75% 28.5714%; }
+  13.208% { background-position: 100% 28.5714%; }
+  14.151% { background-position: 0% 42.8571%; }
+  15.094% { background-position: 25% 42.8571%; }
+  16.038% { background-position: 50% 42.8571%; }
+  16.981% { background-position: 75% 42.8571%; }
+  17.925% { background-position: 100% 42.8571%; }
+  18.868% { background-position: 0% 57.1429%; }
+  19.811% { background-position: 25% 57.1429%; }
+  20.755% { background-position: 50% 57.1429%; }
+  21.698% { background-position: 75% 57.1429%; }
+  22.642% { background-position: 100% 57.1429%; }
+  23.585% { background-position: 0% 71.4286%; }
+  24.528% { background-position: 25% 71.4286%; }
+  25.472% { background-position: 50% 71.4286%; }
+  26.415% { background-position: 75% 71.4286%; }
+  27.358% { background-position: 100% 71.4286%; }
+  28.302% { background-position: 0% 85.7143%; }
+  29.245% { background-position: 25% 85.7143%; }
+  30.189% { background-position: 50% 85.7143%; }
+  31.132% { background-position: 75% 85.7143%; }
+  32.075% { background-position: 100% 85.7143%; }
+  33.019% { background-position: 0% 100%; }
+  33.962% { background-position: 25% 100%; }
+  34.906% { background-position: 50% 100%; }
+  35.849% { background-position: 75% 100%; }
+  36.792%, 37.6% { background-position: 100% 100%; }
+}
+
+@keyframes handshake-40-middle {
+  0%, 37.6% { opacity: 0; }
+  37.7%, 75.4% { opacity: 1; }
+  75.5%, 100% { opacity: 0; }
+  37.7% { background-position: 0% 0%; }
+  38.643% { background-position: 25% 0%; }
+  39.587% { background-position: 50% 0%; }
+  40.53% { background-position: 75% 0%; }
+  41.474% { background-position: 100% 0%; }
+  42.417% { background-position: 0% 14.2857%; }
+  43.36% { background-position: 25% 14.2857%; }
+  44.304% { background-position: 50% 14.2857%; }
+  45.247% { background-position: 75% 14.2857%; }
+  46.191% { background-position: 100% 14.2857%; }
+  47.134% { background-position: 0% 28.5714%; }
+  48.077% { background-position: 25% 28.5714%; }
+  49.021% { background-position: 50% 28.5714%; }
+  49.964% { background-position: 75% 28.5714%; }
+  50.908% { background-position: 100% 28.5714%; }
+  51.851% { background-position: 0% 42.8571%; }
+  52.794% { background-position: 25% 42.8571%; }
+  53.738% { background-position: 50% 42.8571%; }
+  54.681% { background-position: 75% 42.8571%; }
+  55.625% { background-position: 100% 42.8571%; }
+  56.568% { background-position: 0% 57.1429%; }
+  57.511% { background-position: 25% 57.1429%; }
+  58.455% { background-position: 50% 57.1429%; }
+  59.398% { background-position: 75% 57.1429%; }
+  60.342% { background-position: 100% 57.1429%; }
+  61.285% { background-position: 0% 71.4286%; }
+  62.228% { background-position: 25% 71.4286%; }
+  63.172% { background-position: 50% 71.4286%; }
+  64.115% { background-position: 75% 71.4286%; }
+  65.058% { background-position: 100% 71.4286%; }
+  66.002% { background-position: 0% 85.7143%; }
+  66.945% { background-position: 25% 85.7143%; }
+  67.889% { background-position: 50% 85.7143%; }
+  68.832% { background-position: 75% 85.7143%; }
+  69.775% { background-position: 100% 85.7143%; }
+  70.719% { background-position: 0% 100%; }
+  71.662% { background-position: 25% 100%; }
+  72.606% { background-position: 50% 100%; }
+  73.549% { background-position: 75% 100%; }
+  74.492%, 75.4% { background-position: 100% 100%; }
+}
+
+@keyframes handshake-26 {
+  0%, 75.4% { opacity: 0; }
+  75.5%, 100% { opacity: 1; }
+  75.5% { background-position: 0% 0%; }
+  76.443% { background-position: 25% 0%; }
+  77.387% { background-position: 50% 0%; }
+  78.33% { background-position: 75% 0%; }
+  79.274% { background-position: 100% 0%; }
+  80.217% { background-position: 0% 14.2857%; }
+  81.16% { background-position: 25% 14.2857%; }
+  82.104% { background-position: 50% 14.2857%; }
+  83.047% { background-position: 75% 14.2857%; }
+  83.991% { background-position: 100% 14.2857%; }
+  84.934% { background-position: 0% 28.5714%; }
+  85.877% { background-position: 25% 28.5714%; }
+  86.821% { background-position: 50% 28.5714%; }
+  87.764% { background-position: 75% 28.5714%; }
+  88.708% { background-position: 100% 28.5714%; }
+  89.651% { background-position: 0% 42.8571%; }
+  90.594% { background-position: 25% 42.8571%; }
+  91.538% { background-position: 50% 42.8571%; }
+  92.481% { background-position: 75% 42.8571%; }
+  93.425% { background-position: 100% 42.8571%; }
+  94.368% { background-position: 0% 57.1429%; }
+  95.311% { background-position: 25% 57.1429%; }
+  96.255% { background-position: 50% 57.1429%; }
+  97.198% { background-position: 75% 57.1429%; }
+  98.142% { background-position: 100% 57.1429%; }
+  99.085%, 100% { background-position: 0% 71.4286%; }
+}
+
 @media (max-width: 820px) {
   .shader-shell {
     padding: 16px;
@@ -380,6 +705,7 @@
   .site-nav {
     align-items: flex-start;
     font-size: 14px;
+    padding-top: 10px;
   }
 
   .nav-links {
@@ -388,6 +714,12 @@
 
   .nav-cta {
     padding: 8px 10px;
+  }
+
+  .nav-cta::before {
+    width: 19px;
+    height: 19px;
+    margin-right: 5px;
   }
 
   .boot-screen {
@@ -429,12 +761,55 @@
   }
 
   .hero-copy {
-    padding-top: 38px;
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 38px 0 26px;
+  }
+
+  .hero-copy p {
+    font-size: clamp(42px, 14vw, 68px);
+  }
+
+  .scroll-cue {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    white-space: normal;
+  }
+
+  .hero-scene {
+    min-height: 310px;
+    order: -1;
+  }
+
+  .hero-computer {
+    right: -52px;
+    bottom: 0;
+    width: min(540px, 118vw);
+  }
+
+  .hero-smoke {
+    width: 108vw;
   }
 
   .panel {
     margin: 32px auto;
     padding: 22px;
+  }
+
+  .section-header,
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .handshake-player {
+    width: min(330px, 100%);
+    justify-self: start;
+  }
+
+  .about-figure {
+    width: min(210px, 58vw);
+    justify-self: start;
   }
 
   .work-grid,
